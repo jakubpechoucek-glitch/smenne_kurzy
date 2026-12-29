@@ -5,12 +5,13 @@
 - Databáze: tabulky `kur_*`, kurzy ČNB 2020–2026 včetně PHP, lístek Exchange, kontrola každý pracovní den (`pg_cron`)
 - Testy výpočtů a databáze, úprava dlaždice a dokumentace na Rozcestníku
 
+- Nasazeno na GitHub Pages, Rozcestník vede na novou adresu, stará služba na Renderu pozastavená
+
 ## Zbývá
-1. Sloučit do `main` tady i v Rozcestníku a zapnout GitHub Pages (větev `main`, kořen)
-2. Zkontrolovat přihlášení a skutečná data na nasazené stránce
-3. Zapojit e-maily (postup v README)
-4. Pozastavit starou službu na Renderu
-5. Nastavit skutečný tarif Revolutu (na záložce Dnes)
+1. Zkontrolovat přihlášení a skutečná data na nasazené stránce
+2. Zapojit e-maily (postup v README) a vyzkoušet skutečné odeslání
+3. Nastavit skutečný tarif Revolutu (na záložce Dnes)
+4. Až se nová verze osvědčí, starou službu na Renderu smazat
 
 ## Hlídat
 - Změna stránky exchange.cz: aplikace ukáže chybu a poslední známý lístek
