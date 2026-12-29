@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Směnné kurzy</title>
+<meta name="description" content="Vyplatí se dnes směnit peníze? Kurz ČNB, srovnání směnáren a hlídání kurzu.">
+<meta name="theme-color" content="#1d2a30">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikony/ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikony/ikona-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261229-1">
+</head>
+<body>
+<header id="panel" class="panel"><div class="sirka"><a class="domu" href="/rozcestnik/">← Rozcestník</a><h1>Směnné kurzy</h1></div></header>
+<main id="obsah"><p class="nacitam">Načítám kurzy…</p></main>
+<div id="zprava" role="status" aria-live="polite" hidden></div>
+<noscript><p class="nacitam">Směnné kurzy potřebují zapnutý JavaScript.</p></noscript>
+<script src="/rozcestnik/vendor/supabase-js-2.45.4.js"></script>
+<script src="/rozcestnik/auth.js"></script>
+<script src="js/vypocty.js?v=20261229-1"></script>
+<script src="js/graf.js?v=20261229-1"></script>
+<script src="js/uloziste.js?v=20261229-1"></script>
+<script src="js/demo.js?v=20261229-1"></script>
+<script src="js/app.js?v=20261229-1"></script>
+</body>
+</html>
