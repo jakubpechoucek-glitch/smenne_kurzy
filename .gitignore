@@ -1,5 +1,9 @@
-node_modules/
-dist/
-backend/data/*.db
-*.env
 .DS_Store
+node_modules/
+*.env
+*.log
+# skutečná data a stažené podklady sem nepatří (žijí v databázi)
+/data/
+*.db
+*.xlsx
+*.pdf
