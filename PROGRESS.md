@@ -9,7 +9,7 @@
 
 ## Zbývá
 1. Zkontrolovat přihlášení a skutečná data na nasazené stránce
-2. Zapojit e-maily (postup v README) a vyzkoušet skutečné odeslání
+2. Ověřit první skutečné upozornění z hlídání (klíč pro e-maily je zapojený, zkušební e-mail Resend přijal)
 3. Nastavit skutečný tarif Revolutu (na záložce Dnes)
 4. Až se nová verze osvědčí, starou službu na Renderu smazat
 
