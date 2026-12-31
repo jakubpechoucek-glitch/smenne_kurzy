@@ -199,7 +199,7 @@ $$;
 -- Stejné pravidlo jako hlidaniSplneno() v js/vypocty.js
 create function public.kur_vyhodnot() returns void
 language plpgsql set search_path = '' as $$
-declare h record; ted record; splneno boolean;
+declare h record; ted record; splneno boolean; naposledy date; dnes date := (now() at time zone 'Europe/Prague')::date;
 begin
   for h in select * from public.kur_hlidani where aktivni for update loop
     select r.datum, r.kurz into ted from public.kur_rada(h.z, h.na, current_date - 30) r order by r.datum desc limit 1;
@@ -211,10 +211,12 @@ begin
       from public.kur_rada(h.z, h.na, ted.datum - 365) r where r.datum < ted.datum;
     end if;
     if coalesce(splneno, false) then
-      -- upozornit jen při přechodu do splněného stavu a nejvýš jednou za 7 dní
+      -- Za jedno splnění jeden e-mail a mezi e-maily aspoň 7 dní. Když se podmínka splní znovu dřív,
+      -- upozornění se jen odloží: přijde po 7 dnech, pokud pořád platí.
+      naposledy := (h.upozorneno at time zone 'Europe/Prague')::date;
       update public.kur_hlidani set
         splneno_od = coalesce(splneno_od, ted.datum), splneno_kurz = ted.kurz,
-        ceka_na_email = ceka_na_email or (splneno_od is null and (upozorneno is null or upozorneno < now() - interval '7 days'))
+        ceka_na_email = naposledy is null or (naposledy < coalesce(splneno_od, ted.datum) and naposledy <= dnes - 7)
       where id = h.id;
     elsif h.splneno_od is not null or h.ceka_na_email then
       update public.kur_hlidani set splneno_od = null, splneno_kurz = null, ceka_na_email = false, chyba_emailu = null where id = h.id;

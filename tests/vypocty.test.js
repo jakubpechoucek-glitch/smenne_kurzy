@@ -83,3 +83,12 @@ test("hlídání podle hodnoty", () => {
   assert.strictEqual(V.hlidaniSplneno({ typ: "kurz", hodnota: 24.9 }, r), true); assert.strictEqual(V.hlidaniSplneno({ typ: "kurz", hodnota: "24.91" }, r), false);
   assert.strictEqual(V.hlidaniSplneno({ typ: "kurz", hodnota: 1 }, []), null);
 });
+
+test("odložený e-mail: jen když se podmínka splnila znovu do 7 dnů", () => {
+  const h = { aktivni: true, splneno_od: "2026-12-31", upozorneno: "2026-12-29T14:05:00Z" };
+  assert.strictEqual(V.odlozenyEmail(h), "2027-01-05");
+  assert.strictEqual(V.odlozenyEmail({ ...h, splneno_od: "2026-12-29" }), null);       // za tohle splnění už e-mail přišel
+  assert.strictEqual(V.odlozenyEmail({ ...h, splneno_od: null }), null);
+  assert.strictEqual(V.odlozenyEmail({ ...h, upozorneno: null }), null);
+  assert.strictEqual(V.odlozenyEmail({ ...h, aktivni: false }), null);
+});
