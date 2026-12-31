@@ -243,7 +243,7 @@
     return `<div class="sloupce">
     <section class="karta"><h2>Hlídané kurzy</h2>
       ${D.hlidani.length ? `<ul class="seznam">${D.hlidani.map((h) => { const [t, s] = stavHlidani(h); return `<li class="${t}"><div><b>${esc(h.z)} → ${esc(h.na)}: ${popisHlidani(h)}</b>
-        <span class="stitek">${s}</span>${h.chyba_emailu ? `<span class="zle-text">E-mail se nepodařilo poslat: ${esc(h.chyba_emailu)}</span>` : h.upozorneno ? `<span class="tlum">e-mail poslán ${okamzik(h.upozorneno)}</span>` : ""}<span class="tlum">${esc(h.zadal || "")}</span></div>
+        <span class="stitek">${s}</span>${h.chyba_emailu ? `<span class="zle-text">E-mail se nepodařilo poslat: ${esc(h.chyba_emailu)}</span>` : h.upozorneno ? `<span class="tlum">e-mail poslán ${okamzik(h.upozorneno)}${V.odlozenyEmail(h) ? `, další nejdřív ${den(V.odlozenyEmail(h))}` : ""}</span>` : ""}<span class="tlum">${esc(h.zadal || "")}</span></div>
         <div class="akce"><button type="button" data-vypni="${esc(h.id)}">${h.aktivni ? "Vypnout" : "Zapnout"}</button><button type="button" data-smaz="${esc(h.id)}">Smazat</button></div></li>`; }).join("")}</ul>` : '<p class="tlum">Zatím nic nehlídáš. Přidej první hlídání ve formuláři.</p>'}
       <p class="tlum drobne">${st.uspech ? `Naposledy zkontrolováno ${okamzik(st.uspech)}.` : "Pravidelná kontrola zatím neproběhla."} Kontroluje se v pracovní dny odpoledne, po vyhlášení kurzu ČNB.${st.chyba ? ` <span class="zle-text">Poslední kontrola skončila chybou: ${esc(st.chyba)}</span>` : ""}</p>
       ${D.email ? "" : '<p class="pruh pozor">E-maily zatím nejsou zapojené. Splněné hlídání uvidíš tady a jako tečku v menu.</p>'}

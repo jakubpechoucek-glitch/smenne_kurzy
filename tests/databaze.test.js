@@ -120,8 +120,18 @@ test("e-mail: pošle se jednou při splnění, bez klíče počká a po chybě t
   // kolísání kolem hranice nesmí posílat e-mail pořád dokola; po týdnu už ano
   kontrola(25.2); kontrola(25.6); assert.strictEqual(poslano(), 2);
   kontrola(25.2); sql("update kur_hlidani set upozorneno = now() - interval '8 days'"); kontrola(25.6); assert.strictEqual(poslano(), 3);
+  // splní se znovu do 7 dnů: upozornění se odloží, ale nezahodí; přijde sedmý den, a to jen jednou
+  const stav = () => sql("select splneno_od is not null, ceka_na_email from kur_hlidani"), pred = (dni) => sql(`update kur_hlidani set upozorneno = now() - interval '${dni} days'`);
+  kontrola(25.2); pred(3); kontrola(25.6); assert.strictEqual(stav(), "t|f"); assert.strictEqual(poslano(), 3);
+  pred(6); kontrola(25.6); assert.strictEqual(poslano(), 3);
+  pred(7); kontrola(25.6); assert.strictEqual(poslano(), 4); kontrola(25.6); assert.strictEqual(poslano(), 4);
+  // odložené upozornění nepřijde, když podmínka mezitím přestane platit
+  kontrola(25.2); pred(3); kontrola(25.6); kontrola(25.2); pred(8); kontrola(25.2); assert.strictEqual(poslano(), 4);
+  // když kurz zůstává dobrý celé týdny, další e-mail za totéž splnění nechodí
+  kontrola(25.6); assert.strictEqual(poslano(), 5);
+  sql("update kur_hlidani set splneno_od = splneno_od - 20, upozorneno = now() - interval '15 days'"); kontrola(25.6); assert.strictEqual(poslano(), 5);
   // změna hodnoty začíná znovu, vypnuté hlídání mlčí
   sql("update kur_hlidani set hodnota = 25.4", ROBIN); assert.strictEqual(sql("select splneno_od is null and upozorneno is null from kur_hlidani"), "t");
-  sql("update kur_hlidani set aktivni = false", ROBIN); kontrola(25.6); assert.strictEqual(poslano(), 3);
+  sql("update kur_hlidani set aktivni = false", ROBIN); kontrola(25.6); assert.strictEqual(poslano(), 5);
   assert.strictEqual(sql("select count(*) from kur_stav where chyba is null and uspech is not null"), "3");
 });

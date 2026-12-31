@@ -173,10 +173,18 @@
     return p == null ? null : p >= Number(h.hodnota);
   }
 
+  // Kdy nejdřív přijde odložený e-mail: podmínka se splnila znovu do 7 dnů od posledního upozornění.
+  // Stejných 7 dní má databáze ve funkci kur_vyhodnot(). Když se nic neodkládá, vrátí null.
+  function odlozenyEmail(h) {
+    if (!h.aktivni || !h.splneno_od || !h.upozorneno) return null;
+    const naposledy = vPraze(new Date(h.upozorneno)).den;
+    return naposledy < h.splneno_od ? posunDny(naposledy, 7) : null;
+  }
+
   return {
     MENY, ROK, PRAH_DOBRY, PRAH_SLABY, EXCHANGE, REVOLUT,
     naText, posunDny, jeVikend, vPraze, ocekavanyDen, cislo, mista,
     rada, odData, percentil, hodnoceni, verdikt, poMesicich, zkouska,
-    kurzExchange, stredExchange, presExchange, presRevolut, hlidaniSplneno,
+    kurzExchange, stredExchange, presExchange, presRevolut, hlidaniSplneno, odlozenyEmail,
   };
 });
